@@ -30,7 +30,7 @@
     "@ionic/angular": "^8.8.21",
     "@ngrx/component-store": "^21.1.1",
     "@ngrx/effects": "^21.1.1",
-    "@ngrx/store": "^21.1.1",
+    "@ngrx/store": "^22.0.1",
     "@ngrx/store-devtools": "^21.1.1",
     "@ngx-pwa/local-storage": "^21.0.0",
     "ionicons": "^7.0.0",
