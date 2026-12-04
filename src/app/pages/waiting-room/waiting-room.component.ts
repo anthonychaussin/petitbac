@@ -10,7 +10,7 @@ import {
   IonLabel,
   IonList, IonRow,
   ToastController
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {Store} from '@ngrx/store';
 import {take} from 'rxjs';
 import {Player} from '../../Models/Player';

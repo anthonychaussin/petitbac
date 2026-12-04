@@ -1,16 +1,21 @@
-import {inject, Injectable} from '@angular/core';
-import {Database, ref, update} from '@angular/fire/database';
-import {addDoc, collection, doc, Firestore, getDoc} from '@angular/fire/firestore';
-import {PlayerService} from './player.service';
+import { inject, Injectable } from '@angular/core';
+import { ref, update } from 'firebase/database';
+import { addDoc, collection, doc, getDoc } from 'firebase/firestore';
+import { db, firestore } from '../firebase';
+import { PlayerService } from './player.service';
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class GameService {
-
-  private firestore: Firestore = inject(Firestore);
-  private db: Database = inject(Database);
   private playerService: PlayerService = inject(PlayerService);
 
-  async createGame(theme: string, categories: string[], allowedLetters: string[], turns: number, timer: number, hostId: string): Promise<string> {
+  async createGame(
+    theme: string,
+    categories: string[],
+    allowedLetters: string[],
+    turns: number,
+    timer: number,
+    hostId: string,
+  ): Promise<string> {
     const game = {
       theme,
       categories,
@@ -18,9 +23,9 @@ export class GameService {
       allowedLetters,
       turns,
       timer,
-      createdAt: new Date()
+      createdAt: new Date(),
     };
-    const docRef = await addDoc(collection(this.firestore, 'parties'), game);
+    const docRef = await addDoc(collection(firestore, 'parties'), game);
     this.playerService.addPlayerToGame(docRef.id, '', hostId, hostId);
     return docRef.id;
   }
@@ -30,7 +35,7 @@ export class GameService {
   }
 
   async restartGame(gameId: string) {
-    return await update(ref(this.db), {
+    return await update(ref(db), {
       [`games/${gameId}/status`]: 'waiting',
     });
   }
@@ -39,34 +44,35 @@ export class GameService {
     const interval = setInterval(async () => {
       timeLeft--;
       if (timeLeft >= 0) {
-        await update( ref(this.db, `games/${gameId}/current`), {timer: timeLeft});
+        await update(ref(db, `games/${gameId}/current`), { timer: timeLeft });
       } else {
         clearInterval(interval);
-        await update( ref(this.db, `games/${gameId}`), {status: 'validation'});
+        await update(ref(db, `games/${gameId}`), { status: 'validation' });
       }
     }, 1000);
   }
 
   async nextTurn(gameId: string, id: number, turn: any, timer: number): Promise<void> {
-    const letters: string[] = (await getDoc(doc(this.firestore, 'parties', gameId))).data()?.['allowedLetters'] || [];
+    const letters: string[] =
+      (await getDoc(doc(firestore, 'parties', gameId))).data()?.['allowedLetters'] || [];
     let letter = turn.letter;
-    while (letter === turn.letter){
-      letter = letters[Math.floor(Math.random() * letters.length)]
+    while (letter === turn.letter) {
+      letter = letters[Math.floor(Math.random() * letters.length)];
     }
-    update(ref(this.db, `games/${gameId}`), {
+    update(ref(db, `games/${gameId}`), {
       current: {
         letter,
         id,
-        timer
+        timer,
       },
-      status: 'started'
+      status: 'started',
     }).then(() => this.startTimer(gameId, timer));
   }
 
   async endGame(gameId: string): Promise<void> {
-    return await update(ref(this.db), {
+    return await update(ref(db), {
       [`games/${gameId}/status`]: 'terminated',
-      [`games/${gameId}/current`]: null
+      [`games/${gameId}/current`]: null,
     });
   }
 }

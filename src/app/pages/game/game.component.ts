@@ -13,7 +13,7 @@ import {
   IonList,
   IonText,
   ToastController
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {Store} from '@ngrx/store';
 import {filter, Subscription} from 'rxjs';
 import { AnswerService } from '../../services/answer.service';

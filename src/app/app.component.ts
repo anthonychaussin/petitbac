@@ -1,7 +1,7 @@
 import {NgOptimizedImage} from '@angular/common';
 import { Component } from '@angular/core';
 import {RouterOutlet} from '@angular/router';
-import {IonApp, IonAvatar, IonContent, IonHeader, IonRow, IonTitle, IonToolbar} from '@ionic/angular/standalone';
+import {IonApp, IonAvatar, IonContent, IonHeader, IonRow, IonTitle, IonToolbar} from '@ionic/angular';
 
 @Component({
   selector: 'app-root',

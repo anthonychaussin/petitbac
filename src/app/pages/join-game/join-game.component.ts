@@ -11,7 +11,7 @@ import {
   IonInput,
   IonItem,
   IonLabel
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { PlayerService } from '../../services/player.service';
 
 @Component({

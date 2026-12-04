@@ -10,7 +10,7 @@ import {
   IonGrid,
   IonIcon,
   IonRow
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {Store} from '@ngrx/store';
 import {map} from 'rxjs/operators';
 import {Player} from '../../Models/Player';

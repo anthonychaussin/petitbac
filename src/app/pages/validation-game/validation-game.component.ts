@@ -14,7 +14,7 @@ import {
   IonLabel,
   IonRow,
   IonText
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {Store} from '@ngrx/store';
 import {filter, firstValueFrom, take} from 'rxjs';
 import {map} from 'rxjs/operators';

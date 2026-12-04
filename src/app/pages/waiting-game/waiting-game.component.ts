@@ -6,7 +6,7 @@ import {
   IonCol,
   IonContent, IonGrid, IonRow,
   IonSpinner
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {Store} from '@ngrx/store';
 import {filter} from 'rxjs';
 import {map} from 'rxjs/operators';

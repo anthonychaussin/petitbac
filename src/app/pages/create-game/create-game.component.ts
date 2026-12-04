@@ -12,7 +12,7 @@ import {
   IonLabel,
   IonList, IonRange,
   IonRow
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {addIcons} from 'ionicons';
 import {closeOutline} from 'ionicons/icons';
 import { GameService } from '../../services/game.service';
