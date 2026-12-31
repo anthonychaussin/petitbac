@@ -31,7 +31,7 @@
     "@ngrx/store": "^22.0.1",
     "@ngrx/store-devtools": "^22.0.1",
     "@ngx-pwa/local-storage": "^22.2.0",
-    "firebase": "^13.4.0",
+    "firebase": "^13.5.1",
     "ionicons": "^7.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
